@@ -15,6 +15,7 @@ export class ApplicationStage extends cdk.Stage {
     super(scope, id, props);
 
     new ApplicationStack(this, 'CollectionDayLambda', {
+      stackName: 'collection-day-lambda-app',
       ecrRepositoryName: props.ecrRepositoryName,
       imageTagParameterName: props.imageTagParameterName,
       addressParameterName: props.addressParameterName,

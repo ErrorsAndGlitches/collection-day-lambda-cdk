@@ -12,6 +12,7 @@ export class EcrStage extends cdk.Stage {
     super(scope, id, props);
 
     new EcrStack(this, 'Ecr', {
+      stackName: 'collection-day-lambda-ecr',
       ecrRepositoryName: props.ecrRepositoryName,
     });
   }
