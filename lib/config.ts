@@ -22,10 +22,6 @@ export interface DeploymentConfig {
 
   /** Private ECR repository name for the Lambda image. */
   readonly ecrRepositoryName: string;
-
-  /** Application runtime configuration. */
-  readonly address: string;
-  readonly phoneNumbers: string[];
 }
 
 export function configFromContext(tryGetContext: (key: string) => unknown): DeploymentConfig {
@@ -39,11 +35,6 @@ export function configFromContext(tryGetContext: (key: string) => unknown): Depl
     return value;
   };
 
-  const phoneNumbersRaw = tryGetContext('phoneNumbers');
-  const phoneNumbers =
-    typeof phoneNumbersRaw === 'string' && phoneNumbersRaw.length > 0
-      ? phoneNumbersRaw.split(',').map((s) => s.trim())
-      : [];
 
   return {
     account: required('account'),
@@ -54,7 +45,5 @@ export function configFromContext(tryGetContext: (key: string) => unknown): Depl
     lambdaRepo: required('lambdaRepo'),
     lambdaBranch: (tryGetContext('lambdaBranch') as string) ?? 'master',
     ecrRepositoryName: required('ecrRepositoryName'),
-    address: required('address'),
-    phoneNumbers,
   };
 }

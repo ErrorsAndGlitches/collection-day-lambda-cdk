@@ -12,10 +12,10 @@ export interface ApplicationStackProps extends cdk.StackProps {
   readonly ecrRepositoryName: string;
   /** SSM parameter name holding the commit-SHA image tag to deploy. */
   readonly imageTagParameterName: string;
-  /** Street address to look up collections for. */
-  readonly address: string;
-  /** Phone numbers to send SMS reminders to, in +1XXXXXXXXXX form. */
-  readonly phoneNumbers: string[];
+  /** SSM String parameter holding the street address to look up collections for. */
+  readonly addressParameterName: string;
+  /** SSM String parameter holding comma-separated E.164 phone numbers for SMS. */
+  readonly phoneNumbersParameterName: string;
   /** Cron schedule for the reminder. Defaults to weekly, Wed 18:00 UTC. */
   readonly scheduleExpression?: events.Schedule;
 }
@@ -31,7 +31,8 @@ export interface ApplicationStackProps extends cdk.StackProps {
  * The image tag is read at deploy time from an SSM parameter that the
  * image-build step writes with the commit-SHA tag it just pushed. This keeps
  * build and deploy in lockstep without baking a tag into the synthesized
- * template.
+ * template. The address and phone numbers are read the same way, so they stay
+ * out of source control; a changed value takes effect on the next deploy.
  */
 export class ApplicationStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props: ApplicationStackProps) {
@@ -40,6 +41,15 @@ export class ApplicationStack extends cdk.Stack {
     const imageTag = ssm.StringParameter.valueForStringParameter(
       this,
       props.imageTagParameterName,
+    );
+
+    const address = ssm.StringParameter.valueForStringParameter(
+      this,
+      props.addressParameterName,
+    );
+    const phoneNumbers = ssm.StringParameter.valueForStringParameter(
+      this,
+      props.phoneNumbersParameterName,
     );
 
     const repository = ecr.Repository.fromRepositoryName(
@@ -56,8 +66,8 @@ export class ApplicationStack extends cdk.Stack {
       architecture: lambda.Architecture.ARM_64,
       timeout: cdk.Duration.seconds(60),
       environment: {
-        ADDRESS: props.address,
-        PHONE_NUMBERS: props.phoneNumbers.join(','),
+        ADDRESS: address,
+        PHONE_NUMBERS: phoneNumbers,
       },
     });
 

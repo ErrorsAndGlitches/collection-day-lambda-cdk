@@ -14,6 +14,9 @@ import { ApplicationStage } from './application-stage';
 
 /** SSM parameter name holding the most recently built image's commit-SHA tag. */
 const IMAGE_TAG_PARAMETER_NAME = '/collection-day-lambda/image-tag';
+/** SSM parameters holding the application's runtime config, created by hand. */
+const ADDRESS_PARAMETER_NAME = '/collection-day-lambda/address';
+const PHONE_NUMBERS_PARAMETER_NAME = '/collection-day-lambda/phone-numbers';
 
 /**
  * The self-mutating delivery pipeline.
@@ -106,8 +109,8 @@ export class PipelineStack extends cdk.Stack {
         env: { account: config.account, region: config.region },
         ecrRepositoryName: config.ecrRepositoryName,
         imageTagParameterName: IMAGE_TAG_PARAMETER_NAME,
-        address: config.address,
-        phoneNumbers: config.phoneNumbers,
+        addressParameterName: ADDRESS_PARAMETER_NAME,
+        phoneNumbersParameterName: PHONE_NUMBERS_PARAMETER_NAME,
       }),
     );
   }

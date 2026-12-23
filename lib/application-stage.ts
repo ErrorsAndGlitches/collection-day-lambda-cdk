@@ -5,8 +5,8 @@ import { ApplicationStack } from './application-stack';
 export interface ApplicationStageProps extends cdk.StageProps {
   readonly ecrRepositoryName: string;
   readonly imageTagParameterName: string;
-  readonly address: string;
-  readonly phoneNumbers: string[];
+  readonly addressParameterName: string;
+  readonly phoneNumbersParameterName: string;
 }
 
 /** Deployable unit: the collection-day Lambda application. */
@@ -17,8 +17,8 @@ export class ApplicationStage extends cdk.Stage {
     new ApplicationStack(this, 'CollectionDayLambda', {
       ecrRepositoryName: props.ecrRepositoryName,
       imageTagParameterName: props.imageTagParameterName,
-      address: props.address,
-      phoneNumbers: props.phoneNumbers,
+      addressParameterName: props.addressParameterName,
+      phoneNumbersParameterName: props.phoneNumbersParameterName,
     });
   }
 }

@@ -19,8 +19,7 @@ The ECR repository is private and the Lambda role is limited to `sns:Publish`.
 
 ## Configuration
 
-Values are read from CDK context (`cdk.json` or `-c key=value`). Replace the
-`REPLACE_WITH_*` placeholders in `cdk.json` before deploying:
+Deployment values are read from CDK context (`cdk.json` or `-c key=value`):
 
 | Key | Meaning |
 | --- | --- |
@@ -30,8 +29,15 @@ Values are read from CDK context (`cdk.json` or `-c key=value`). Replace the
 | `cdkRepo` / `cdkBranch` | This repo and branch |
 | `lambdaRepo` / `lambdaBranch` | The Lambda source repo and branch |
 | `ecrRepositoryName` | Name for the private ECR repository |
-| `address` | Street address to look up collections for |
-| `phoneNumbers` | Comma-separated E.164 phone numbers for SMS |
+
+The Lambda's runtime config is kept out of source control in SSM String
+parameters, created by hand in the target account and region. The stack resolves
+them at deploy time, so a changed value takes effect on the next deploy:
+
+| Parameter | Meaning |
+| --- | --- |
+| `/collection-day-lambda/address` | Street address to look up collections for |
+| `/collection-day-lambda/phone-numbers` | Comma-separated E.164 phone numbers for SMS |
 
 ## One-time bootstrap
 
